@@ -11,9 +11,10 @@
 !.yarn/versions
 
 # Environment files
-.env.development.local
-.env.test.local
-.env.production.local
+.env
+.env.*
+.envrc
+!.env.example
 
 # Testing and coverage
 /coverage
@@ -56,3 +57,18 @@ graphify-out/cache/
 graphify-out/manifest.json
 graphify-out/cost.json
 config.bat
+
+# Private credentials and local output
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+*.tmp
+.tmp/
+.vscode/
+.idea/
+Dockerfile.zip
+docker-image*.tar
+docker-image*.tar.gz
+recovery-reports/
