@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 import { FormField } from "@/components/forms/FormField";
 import { FormStatus } from "@/components/forms/FormStatus";
@@ -16,21 +15,16 @@ import { useAppDispatch } from "@/redux/hooks";
 import { setCredentials } from "@/redux/slices/authSlice";
 import type { TechnicianProfileDto } from "@/redux/api/technicianApi";
 
-import { Zap } from "lucide-react";
-import { OneClickLoginModal, type DemoRoleAccount } from "./OneClickLoginModal";
 import { PasswordInput } from "./PasswordInput";
 
 export function LoginForm() {
   const router = useRouter();
   const dispatch = useAppDispatch();
   const [loginMutation, { isLoading: isApiLoggingIn }] = useLoginMutation();
-  const [quickLoginOpen, setQuickLoginOpen] = useState(false);
-  const [selectedRoleId, setSelectedRoleId] = useState<string | null>(null);
 
   const performLogin = async (
     email: string,
-    password: string,
-    roleLabel?: string
+    password: string
   ): Promise<{ success: boolean; error?: string }> => {
     try {
       const rawResponse = await loginMutation({
@@ -87,7 +81,7 @@ export function LoginForm() {
           : user.email);
 
       toast.success(
-        `Signed in successfully${roleLabel ? ` as ${roleLabel}` : ""}!`,
+        "Signed in successfully!",
         {
           description: `Welcome back, ${displayName}!`,
         }
@@ -144,17 +138,6 @@ export function LoginForm() {
     },
   });
 
-  const handleSelectDemoRole = async (role: DemoRoleAccount) => {
-    setSelectedRoleId(role.id);
-    form.setFieldValue("email", role.email);
-    form.setFieldValue("password", "Password123!");
-    const result = await performLogin(role.email, "Password123!", role.title);
-    if (result.success) {
-      setQuickLoginOpen(false);
-    }
-    setSelectedRoleId(null);
-  };
-
   const isSubmitting = form.isSubmitting || isApiLoggingIn;
 
   return (
@@ -206,30 +189,7 @@ export function LoginForm() {
           disabled={isSubmitting}
           type="submit"
         >
-          {isSubmitting && !selectedRoleId ? "Signing in..." : "Log In"}
-        </Button>
-
-        <div className="relative my-2 flex items-center justify-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-slate-200" />
-          </div>
-          <span className="relative bg-white px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
-            or quick demo
-          </span>
-        </div>
-
-        <Button
-          className="w-full rounded-[var(--radius-control)] py-6 text-base border-teal-200/90 bg-teal-50/50 text-teal-950 hover:bg-teal-100/70 hover:border-teal-300 font-semibold flex items-center justify-center gap-2 transition shadow-sm"
-          disabled={isSubmitting}
-          onClick={() => setQuickLoginOpen(true)}
-          type="button"
-          variant="outline"
-        >
-          <Zap className="size-4 text-amber-500 fill-amber-400" />
-          One Click Login
-          <span className="ml-1 rounded-full bg-teal-100 px-2.5 py-0.5 text-xs font-bold text-teal-800">
-            Demo Roles
-          </span>
+          {isSubmitting ? "Signing in..." : "Log In"}
         </Button>
 
         <p className="text-center text-sm text-slate-600 pt-1">
@@ -242,14 +202,6 @@ export function LoginForm() {
           </Link>
         </p>
       </form>
-
-      <OneClickLoginModal
-        open={quickLoginOpen}
-        onOpenChange={setQuickLoginOpen}
-        onSelectRole={handleSelectDemoRole}
-        isLoading={isSubmitting}
-        selectedRoleId={selectedRoleId}
-      />
     </>
   );
 }

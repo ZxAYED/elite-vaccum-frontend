@@ -31,12 +31,12 @@ Token-optimized architecture guide for AI coding agents.
 | `app/(landingPage)/store/page.tsx` | Product store catalog | `StoreCatalog`, `ProductCard`, `CatalogFilters`, `ProductSortSelect`, `Pagination` | Quick View Modal, Cart Drawer |
 | `app/(landingPage)/store/[slug]/page.tsx` | Product details (PDP) | `ProductDetailExperience`, `ProductDetailView`, `ProductGallery`, `ProductDetailTabs`, `ProductSection` | Review Submission Modal, Image Lightbox |
 | `app/(landingPage)/cart/page.tsx` | Full cart review | `CartExperience`, `CartItemRow`, `OrderTotals`, `EmptyCartState` | Remove Item Confirmation Dialog |
-| `app/(landingPage)/checkout/page.tsx` | Checkout & payment | `CheckoutExperience`, `ShippingAddressForm`, `StripePaymentForm`, `OrderSummaryPanel` | OneClickLoginModal, Address Modal |
+| `app/(landingPage)/checkout/page.tsx` | Checkout & payment | `CheckoutExperience`, `ShippingAddressForm`, `StripePaymentForm`, `OrderSummaryPanel` | Address Modal |
 | `app/(landingPage)/checkout/success/page.tsx` | Order confirmation | `CheckoutSuccessCartReset`, `OrderConfirmationReceipt`, `RecommendedNextSteps` | None |
 | `app/(landingPage)/services/page.tsx` | Professional service catalog | `ServicesCatalog`, `ServiceCard`, `ServiceCategoryTabs`, `ServiceGuarantee` | Service Inquiry Modal |
 | `app/(landingPage)/services/[slug]/page.tsx` | Service detail page | `ServiceHero`, `ServiceInclusions`, `ServicePricingTier`, `ServiceFAQ`, `RelatedServices` | Quote Request Slideout |
 | `app/(landingPage)/services/request/page.tsx` | Multi-step booking wizard | `ServiceRequestForm`, `StepIndicator`, `ServicePicker`, `PropertyDetailsStep`, `DateTimeSlotPicker` | Booking Cancel Confirmation |
-| `app/auth/login/page.tsx` | User / staff login | `LoginForm`, `AuthCard`, `SocialLoginGroup`, `OneClickLoginModal` | Demo Credential Picker Modal |
+| `app/auth/login/page.tsx` | User / staff login | `LoginForm`, `AuthCard`, `SocialLoginGroup` | None |
 | `app/auth/register/page.tsx` | Customer registration | `RegisterForm`, `AuthCard`, `PasswordStrengthMeter` | Terms of Service Modal |
 | `app/auth/forgot-password/page.tsx` | Password reset link | `ForgotPasswordForm`, `AuthCard` | None |
 | `app/(dashboard)/user/page.tsx` | Customer portal overview | `UserOverviewClient`, `UpcomingServicesCard`, `RecentOrdersCard`, `QuickBookBanner` | Reschedule Service Dialog |
